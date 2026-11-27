@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bubu ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine: #390812;
+  --deep: #160609;
+  --red: #8d172d;
+  --rose: #bd5365;
+  --gold: #c6a36b;
+  --cream: #f2dfc1;
+  --paper: #dfc39a;
+  --ink: #382019;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at top, #54101e 0%, transparent 55%),
+    linear-gradient(145deg, #100407, #310912 55%, #160609);
+  font-family: "Cormorant Garamond", serif;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("https://www.transparenttextures.com/patterns/black-paper.png");
+  z-index: 0;
+}
+
+button { font-family: inherit; }
+
+.rose-corner {
+  position: fixed;
+  z-index: 2;
+  font-size: clamp(38px, 7vw, 75px);
+  color: #a51f38;
+  filter: drop-shadow(0 0 12px #8c172b);
+  pointer-events: none;
+  opacity: .8;
+}
+
+.top-left { top: 8px; left: 8px; transform: rotate(-25deg); }
+.top-right { top: 8px; right: 8px; transform: rotate(25deg); }
+.bottom-left { bottom: 8px; left: 8px; transform: rotate(25deg); }
+.bottom-right { bottom: 8px; right: 8px; transform: rotate(-25deg); }
+
+.page {
+  display: none;
+  position: relative;
+  z-index: 1;
+  padding: 55px 18px 80px;
+  min-height: 100vh;
+  animation: appear .8s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1, h2, h3 { font-weight: 400; }
+
+.script-title {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(48px, 10vw, 82px);
+  color: #e3bd83;
+  margin: 18px 0;
+  text-shadow: 0 0 22px #8d263b;
+}
+
+.subtitle {
+  color: #e4cbb1;
+  font-size: 21px;
+  font-style: italic;
+}
+
+.gold-line {
+  width: 130px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 25px auto;
+}
+
+.main-card {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: clamp(22px, 5vw, 48px);
+  background: rgba(28, 5, 12, .78);
+  border: 1px solid rgba(198, 163, 107, .55);
+  outline: 1px solid rgba(198, 163, 107, .12);
+  outline-offset: 7px;
+  box-shadow: 0 20px 65px #090204;
+  border-radius: 3px;
+}
+
+.paper {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: clamp(25px, 6vw, 65px);
+  color: var(--ink);
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(80, 32, 12, .3), transparent 23%),
+    radial-gradient(ellipse at 100% 100%, rgba(70, 25, 10, .28), transparent 25%),
+    linear-gradient(135deg, #ead4ad, #d5b68a 50%, #e7cda4);
+  border: 9px solid transparent;
+  border-image: linear-gradient(135deg, #5d271b, #c5a06a, #60301e) 1;
+  box-shadow: 0 15px 45px #080204, inset 0 0 45px rgba(75, 34, 15, .2);
+  position: relative;
+}
+
+.paper::before {
+  content: "❦";
+  display: block;
+  text-align: center;
+  font-size: 32px;
+  color: #8a4a37;
+  margin-bottom: 20px;
+}
+
+.paper h2 {
+  text-align: center;
+  font-size: clamp(29px, 6vw, 43px);
+  font-style: italic;
+  color: #632331;
+  margin-top: 0;
+}
+
+.paper h3 {
+  text-align: center;
+  font-style: italic;
+  font-size: 22px;
+  color: #80513b;
+}
+
+.paper p {
+  font-size: 19px;
+  line-height: 1.85;
+  margin: 17px 0;
+  white-space: normal;
+}
+
+.paper .big-line {
+  text-align: center;
+  font-size: 22px;
+  color: #78263b;
+  font-weight: 600;
+}
+
+.paper .signature {
+  text-align: right;
+  font-family: "Great Vibes", cursive;
+  font-size: 35px;
+  color: #702338;
+}
+
+.paper .date {
+  text-align: center;
+  font-style: italic;
+  color: #793a36;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 8px;
+  background: rgba(17, 3, 7, .93);
+  border-bottom: 1px solid rgba(198, 163, 107, .3);
+  backdrop-filter: blur(12px);
+}
+
+.nav button, .action-button {
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid rgba(198, 163, 107, .55);
+  padding: 9px 15px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: .3s;
+  font-size: 14px;
+}
+
+.nav button:hover, .nav button.selected,
+.action-button:hover {
+  background: #781a30;
+  border-color: var(--gold);
+  color: white;
+}
+
+.action-button {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px 22px;
+  border-radius: 2px;
+}
+
+.envelope {
+  font-size: 75px;
+  margin: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.photo-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 35px auto;
+}
+
+.photo-frame {
+  width: min(230px, 42vw);
+  padding: 10px;
+  background: #dfc39a;
+  box-shadow: 0 10px 30px #080204;
+  transform: rotate(-3deg);
+}
+
+.photo-frame:nth-child(2) { transform: rotate(3deg); }
+
+.photo-frame img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: #4b1925;
+}
+
+.photo-caption {
+  color: #54222b;
+  font-style: italic;
+  padding-top: 8px;
+  font-size: 18px;
+}
+
+.kiss {
+  font-size: 30px;
+  color: #b52b45;
+  display: inline-block;
+  transform: rotate(-15deg);
+  text-shadow: 0 2px 5px #24040b;
+}
+
+.kiss:nth-child(even) { transform: rotate(15deg); }
+
+.music-card {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 35px 22px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(145deg, #3b0c18, #1c060b);
+}
+
+.music-card audio { width: 100%; margin-top: 22px; }
+
+input[type="file"] {
+  display: block;
+  max-width: 100%;
+  margin: 20px auto;
+  color: var(--cream);
+}
+
+.note {
+  color: #d6b98e;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.footer {
+  color: #c9a779;
+  font-style: italic;
+  margin: 45px 0 15px;
+}
+
+.surprise {
+  display: none;
+  margin: 25px auto;
+  color: #f0d2a7;
+  font-size: 22px;
+  animation: appear 1s ease;
+}
+
+@media (max-width: 600px) {
+  .nav { gap: 5px; }
+  .nav button { font-size: 12px; padding: 8px 10px; }
+  .paper p { font-size: 17px; }
+  .page { padding-top: 38px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="rose-corner top-left">🥀</div>
+<div class="rose-corner top-right">🌹</div>
+<div class="rose-corner bottom-left">🌹</div>
+<div class="rose-corner bottom-right">🥀</div>
+
+<nav class="nav">
+  <button class="selected" onclick="showPage('home', this)">Home ♡</button>
+  <button onclick="showPage('letter', this)">A letter</button>
+  <button onclick="showPage('beginning', this)">24 October</button>
+  <button onclick="showPage('meeting', this)">6 November</button>
+  <button onclick="showPage('music', this)">Our song ♪</button>
+  <button onclick="showPage('photos', this)">Us ♡</button>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="main-card">
+    <p class="eyebrow">a little world made with love</p>
+    <div class="envelope">✉️</div>
+    <h1 class="script-title">For Bubu</h1>
+    <p class="subtitle">a little world, just for us ♡</p>
+    <div class="gold-line"></div>
+    <p style="font-size:22px; line-height:1.8;">
+      Hiiii bubu ♡
+      <br><br>
+      I made this little world for us. Just us.
+      A tiny corner of the internet filled with our memories,
+      my words, and all the little things I never want to forget.
+      <br><br>
+      I just wanted to tell u that I love u so much
+      and I'm always with u, no matter what.
+    </p>
+    <p class="kiss">💋</p>
+    <br>
+    <button class="action-button" onclick="showPage('letter')">Open my letter ♡</button>
+    <div class="gold-line"></div>
+    <p class="note">Made with love, from Anji ♡</p>
+  </div>
+</section>
+
+<!-- ANNIVERSARY LETTER -->
+<section class="page" id="letter">
+  <p class="eyebrow">words from my heart</p>
+  <h1 class="script-title">A little letter</h1>
+
+  <article class="paper">
+    <h2>a little world, just for us ♡</h2>
+
+    <p>Hjr ko lagi sano surprise banako xu. I hope hjr lai man parcha. I made this little world for us, only us. And I just wanted to tell u that I love u so much and I'm always with u, no matter what.</p>
+
+    <p>Hjr sanga jiban kataune aasha ma xu. Ani kahilei malai xodera najanu hai... Ma xitai risauxu, hjr ko kunai kunai kura le hurt pani hunxa. Hjr lai pani mero bani kati man pardaina hola, kati kura le ris uthxa hola. But please, kahilei malai xodera najanu hai... I love u a lotttttttttt ♡</p>
+
+    <p>Ma overthink garxu, ani overthink garepaxi hjr lai kei kura haru sodhxu, jasto kura sode pani, risai naheri answer dinu hai. Sometimes I just need a little reassurance.</p>
+
+    <p>Hjr ko anger issues haru pani xan. Yo sabai huna lai hjr le pani kati kura haru bhognu bhako hola. I understand. And ik I can't even imagine how hard and painful ur life must have been.</p>
+
+    <p>Ani hjr le bhannu hunxa ni, kta ho, aasu dekhau nu hudaina... I understand u grew up in that type of environment, but I hope someday I can be ur comfort place. So u can come to me whenever u r tired of this world.</p>
+
+    <p>I wanna be a place where u doesn't have to hide ur scars, pain or anything. A place where u can just be urself, without pretending to be okay all the time.</p>
+
+    <p class="big-line">Bubu, I love u sooooooo much. ♡</p>
+
+    <p>Ik u still love Shreya, and well, it's not okay for me, but I can understand that u have ur own pain. I'll be with u through ur ups and downs.</p>
+
+    <p>I don't wanna leave u just because ur heart is still dealing with things from the past. I know u have been through a lot, and I never wanna see u suffer or feel alone.</p>
+
+    <p>If u r suffering, I wanna be there with u. If u r happy, I wanna be happy with u. I wanna be with u through every phase of ur life, and I want u to be with me through every phase of mine too.</p>
+
+    <p>I don't expect everything to be perfect. I just want us to understand each other, choose each other, and keep growing together.</p>
+
+    <p class="big-line">I love u so much, bubu. More than all the words I could ever write. ♡</p>
+
+    <p class="signature">— ♡</p>
+  </article>
+</section>
+
+<!-- 24 OCTOBER STORY -->
+<section class="page" id="beginning">
+  <p class="eyebrow">where our story began</p>
+  <h1 class="script-title">The beginning</h1>
+
+  <article class="paper">
+    <h2>24 October 2026 ♡</h2>
+    <h3>the day a stranger became my favourite person</h3>
+    <p class="date">our story, as i remember it...</p>
+
+    <p>Bubu,</p>
+
+    <p>Do you remember 24 October? Probably not every little detail, but I do. And I really want you to know how everything started from my side.</p>
+
+    <p>It was just an ordinary day. I was on Talkin, talking to random people like I always used to. I wasn't looking for anyone, wasn't expecting anything special, and definitely wasn't planning to meet someone who would become such a big part of my life.</p>
+
+    <p>Until one guy caught my attention.</p>
+
+    <p>Not because of his profile or anything fancy. It was just one little detail.</p>
+
+    <p class="big-line">Japan.</p>
+
+    <p>I live in Japan too, and I'm Nepali. And guess what? You were Nepali too!</p>
+
+    <p>I don't know why, but that made me curious. So I decided to talk to you in Japanese, took you up and asked you to unmute.</p>
+
+    <p>And then...</p>
+
+    <p class="big-line">"Hello."</p>
+
+    <p class="big-line">AYEEEE HAYEEEEEEEE.</p>
+    <p class="big-line">BROOOOO. 😭</p>
+    <p class="big-line">WHAT WAS THAT VOICE???</p>
+
+    <p>Your voice was so soft and deep, just the way I liked it. I swear I wasn't prepared for that. I hadn't even properly seen you, but I already wanted to keep listening.</p>
+
+    <p>HAHAHA, I was attracted to your voice. I'm not even going to deny it.</p>
+
+    <p>We started talking about ourselves, sharing little things and getting to know each other. You told me about your past, and I remember listening and trying to understand. I didn't know everything about you, but I wanted to know more.</p>
+
+    <p>And somehow, we just kept talking.</p>
+    <p class="big-line">AND TALKING.</p>
+    <p class="big-line">AND TALKING.</p>
+
+    <p>I honestly thought you would be like every other person on Talkin. Someone I'd talk to for a while and eventually forget about.</p>
+
+    <p class="big-line">BUT THEN THAT ONE FUNNY THING HAPPENED.</p>
+
+    <p>While I was teasing a girl, another guy came in and suddenly asked me, "Have you had sex?"</p>
+
+    <p>yk i didn't even beard it at first but you got so angry and left so i asked others what that guy said that made u so angry and u left. Idk if u remember or not? You called me Characterless that hurted me so much... but anyway</p>
+
+    <p>And the funniest part?</p>
+    <p class="big-line">I WENT AFTER YOU.</p>
+    <p>WITHOUT EVEN REALISING IT.</p>
+    <p class="big-line">Like EXCUSE ME??? WHY WAS I FOLLOWING THIS STRANGER??? HAHAHAHA.</p>
+
+    <p>And apparently, I wasn't the only one who wanted to talk again because you stayed awake ALL NIGHT trying to find my Facebook account since I hadn't given you any of my details.</p>
+
+    <p>HAHAHAHA. I still find that so cute.</p>
+
+    <p>Imagine staying awake just to find someone's account. And here I was thinking you would probably forget about me after one conversation.</p>
+
+    <p>I guess we both wanted to talk again. ♡</p>
+
+    <p>I don't think I fell in love that day. I think I was curious about you. I wanted to know the person behind that voice, the stories and all those little things you shared with me.</p>
+
+    <p>I didn't know what we would become. I didn't know we'd have our silly arguments, late-night conversations, memories, first date, first hand-holding or first kiss.</p>
+
+    <p>I didn't even know that someday I'd be making a whole little website just to tell you how much I love you.</p>
+
+    <p class="big-line">AND LOOK AT US NOW???</p>
+    <p class="big-line">WHO WOULD HAVE THOUGHT??? 😭</p>
+
+    <p>If someone had told me that day that this random guy from Talkin would become my bubu, I probably would've laughed.</p>
+
+    <p>But here we are.</p>
+
+    <p>And I wish I could go back to that little moment, just to tell the girl I was:</p>
+
+    <p class="big-line">"Girl, u have absolutely NO IDEA what's coming."</p>
+
+    <p>Bubu, I don't know what the future holds for us. But I'm really glad our paths crossed that day.</p>
+
+    <p>Out of all the random people I could've talked to, somehow I talked to you.</p>
+
+    <p>And that first little "Hello" became the beginning of something I never expected.</p>
+
+    <p class="date"><strong>24 October 2026.</strong></p>
+
+    <p class="big-line">The day a stranger caught my attention, a voice made me curious, and a random conversation became the beginning of us.</p>
+
+    <p class="signature">I love u, bubu. ♡</p>
+    <p class="signature">— Anji</p>
+  </article>
+</section>
+
+<!-- FIRST IN-PERSON MEETING -->
+<section class="page" id="meeting">
+  <p class="eyebrow">the day we finally met</p>
+  <h1 class="script-title">Our first meet</h1>
+
+  <article class="paper">
+    <h2>our first meet ♡</h2>
+    <h3>the day we finally met in real life</h3>
+    <p class="date">6 November 2026 — a day I'll never forget.</p>
+
+    <p>Bubu,</p>
+
+    <p>Do you remember our first meeting?</p>
+
+    <p>It was a little awkward. Actually, a LOT awkward. You were sooooo shy, and I was shy too. And then you said...</p>
+
+    <p class="big-line">"Namaste Didi."</p>
+    <p class="big-line">😭😭😭</p>
+    <p class="big-line">BRUHHHH.</p>
+
+    <p>You have no idea what happened inside my head at that moment. I was shy until then, but after hearing that, something in me just woke up. HAHAHAHA. It's not like I wasn't shy anymore — I still was, just not as much as before.</p>
+
+    <p>And do you know what's even funnier?</p>
+
+    <p>Before that day, you were arguing with me that you'd take me to a hotel. AND NOW YOU COULDN'T EVEN LOOK AT ME PROPERLY. 😭</p>
+
+    <p>Anyway, it was so cute.</p>
+
+    <p>We were waiting for the bus, and you gave me tea. You drank it, and I wanted to drink some too, but I couldn't because I don't even like tea.</p>
+
+    <p>HAHAHAHA. ♡</p>
+
+    <p>Then the bus arrived. I went to the last seat, expecting you to sit beside me, especially after seeing how shy you were.</p>
+
+    <p class="big-line">BUT YOU ACTUALLY CAME AND SAT BESIDE ME.</p>
+    <p>Like a little baby. 😭</p>
+
+    <p>You were so conscious about not touching me, and I was teasing you by trying to touch you. It was SO FUNNY.</p>
+
+    <p>We reached Aeon Mall and went to buy movie tickets. It was actually my first time buying them by myself because whenever I'd watched movies before, my Japanese friends used to buy the tickets for me.</p>
+
+    <p>And you were shy about standing in line beside me too.</p>
+    <p class="big-line">BRUHHH. 😭</p>
+    <p>Somehow, we managed to buy them.</p>
+
+    <p>After walking around for a while, we went to get ice cream. And guess what? We struggled there too. I didn't even know where I was supposed to tell them my order. After a little confusion, we finally managed it.</p>
+
+    <p>But I noticed something while we were paying.</p>
+
+    <p>It was the same when we bought the movie tickets. You kept giving me your card or money, even though it was your money.</p>
+
+    <p>I still don't understand why you did that, but for some reason, it made me feel really good. I don't know why. ♡</p>
+
+    <p>And your ice cream was melting while you were getting frustrated about it. I was DYING OF LAUGHTER. 😭 You even gave me a little taste of yours.</p>
+
+    <p>Then you wanted to smoke, so we went on another little adventure trying to find the smoking area. HAHAHA.</p>
+
+    <p>After that, you became a little more confident, and slowly, we started getting closer.</p>
+
+    <p>And then I asked you...</p>
+    <p class="big-line">"Can I touch you?"</p>
+    <p class="big-line">BRUHHHHHH.</p>
+
+    <p>You don't understand how embarrassed I was to ask that. I had thought about that one sentence so many times and corrected it in my head again and again.</p>
+
+    <p>And finally, I said it.</p>
+
+    <p>You answered, "Sure."</p>
+    <p class="big-line">I WAS SO SHY AGAIN. 😭</p>
+
+    <p>But you were still shy too, and you held my pinky finger like a little kid.</p>
+    <p class="big-line">I WAS ABOUT TO DIE LAUGHING.</p>
+
+    <p>Little by little, we became more comfortable. We held hands, hugged, and started acting like two people who had finally stopped being strangers.</p>
+
+    <p>And while we were being all lovey-dovey, some of my school friends saw us. Well, technically, they were my friends, but I didn't really like them. I didn't care much anyway.</p>
+
+    <p>Later, we went towards the rooftop parking area. We stayed near the entrance, and by then, we were getting much more comfortable around each other.</p>
+
+    <p>You know what I realised that day?</p>
+
+    <p>Before meeting you, whenever I saw couples, I'd sometimes feel jealous. But that day, I didn't even notice anyone else.</p>
+
+    <p>It felt like there was nobody in the whole universe except you and me.</p>
+    <p class="big-line">BRUHHHH. WHAT WAS THAT FEELING??? 😭</p>
+
+    <p>And then came the movie.</p>
+
+    <p>Let's just say we got so caught up in our own little world that we didn't even finish our popcorn.</p>
+    <p class="big-line">I DON'T EVEN REMEMBER WHICH MOVIE WE WATCHED. 😭😭</p>
+
+    <p>After that, we walked around, and you bought me a keychain. I still keep it so dear to me. And you gave me something at the theatre too, something that is just as precious to me.</p>
+
+    <p>Then we went to eat.</p>
+
+    <p>I wasn't even hungry after meeting you, but you were so serious about making sure I ate. I managed to eat, but only I know how difficult it was. HAHAHA.</p>
+
+    <p>We walked together afterwards, talking about how we were only supposed to meet for one day.</p>
+
+    <p>We didn't know that we'd meet again the next day.</p>
+
+    <p>By then, we'd already become comfortable enough to hug, hold hands and kiss. And I hugged you A LOT.</p>
+
+    <p class="big-line">I LOVE HUGGING YOU.</p>
+
+    <p>Every time I hugged you, my face was right next to your chest, and your smell...</p>
+    <p class="big-line">BROOOOOOO.</p>
+    <p class="big-line">I CAN'T EVEN EXPLAIN IT. 😭</p>
+
+    <p>Do you know why I was craving your touch so much at first? It was your smell. It was so familiar and comforting, and I just wanted to stay close to you.</p>
+
+    <p>And while we were heading back, you were so distracted that you didn't even notice the hole in front of you.</p>
+    <p class="big-line">YOU ALMOST FELL INTO IT. 😭😭😭</p>
+    <p class="big-line">I STILL LAUGH WHEN I REMEMBER THAT.</p>
+
+    <p>I hugged you so many times that day. I didn't want to let go.</p>
+
+    <p>Because at that moment, I genuinely thought I was hugging you for the last time. We didn't know when we'd get to meet again.</p>
+
+    <p>And then I came home.</p>
+
+    <p>I thought the day was over, but somehow, your smell was still with me. Even now, sometimes I notice it in certain things, and it reminds me of you.</p>
+
+    <p>And your scarf...</p>
+
+    <p>U lost it while running the next day. i felt bad that u lost your scarf cuz of me.. so I went back to the station where we'd first met. I stood at the very place where we had first seen each other, and I even cried a little.</p>
+
+    <p class="big-line">But I FOUND IT.</p>
+    <p>And I kept it.</p>
+
+    <p>It's still my favourite scarf because it reminds me of you. It still carries that little memory of our first meeting, and I treasure it so much.</p>
+
+    <p>Bubu, I don't think you realise how many tiny moments from that day I remember.</p>
+
+    <p>Your shyness. Your little pinky hold. The tea. The melting ice cream. The tickets. The keychain. The popcorn we never finished. The way you smelled. The hugs I didn't want to end.</p>
+
+    <p>And most importantly, the feeling of finally having you beside me.</p>
+
+    <p>I went there thinking we'd spend just one day together. I had no idea how much that day would mean to me afterwards.</p>
+
+    <p>And although we didn't know it then, we were going to meet again.</p>
+
+    <p>But that's another story. ♡</p>
+
+    <p class="date"><strong>6 November 2026.</strong></p>
+
+    <p class="big-line">The day "Namaste Didi" became one of my favourite memories.</p>
+
+    <p class="big-line"><em>I wish I could relive that day with you, bubu.</em></p>
+    <p class="signature">— ♡</p>
+  </article>
+</section>
+
+<!-- MUSIC -->
+<section class="page" id="music">
+  <p class="eyebrow">a song that reminds me of you</p>
+  <h1 class="script-title">Our little melody</h1>
+
+  <div class="music-card">
+    <div style="font-size:55px;">🎼</div>
+    <h2 style="font-size:34px; color:#e3bd83;">Alfaz ♡</h2>
+    <p style="font-size:20px; line-height:1.7;">
+      Some feelings are too big for words…
+      so here's a song for you, bubu. ♡
+    </p>
+    <p class="note">A song that sounds like you ♡</p>
+
+    <label for="songFile">Choose your Alfaz audio file:</label>
+    <input type="file" id="songFile" accept="audio/*">
+    <audio id="songPlayer" controls></audio>
+    <p class="note">Choose the song from your device whenever you open this page.</p>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="page" id="photos">
+  <p class="eyebrow">little pieces of us</p>
+  <h1 class="script-title">Us, together ♡</h1>
+
+  <div class="main-card">
+    <div class="photo-row">
+      <div class="photo-frame">
+        <img class="local-photo" data-base="matching pfp girl" alt="Your matching profile picture">
+        <div class="photo-caption">Anji ♡</div>
+      </div>
+
+      <div class="photo-frame">
+        <img class="local-photo" data-base="matching pfp boy" alt="Bubu's matching profile picture">
+        <div class="photo-caption">Bubu ♡</div>
+      </div>
+    </div>
+
+    <div class="kiss">💋</div>
+    <div class="kiss">💋</div>
+    <div class="kiss">💋</div>
+
+    <p style="font-size:22px; line-height:1.7;">
+      Two little profile pictures, one little world.
+      <br>
+      And a whole lot of memories. ♡
+    </p>
+
+    <div class="gold-line"></div>
+
+    <img class="local-photo" data-base="rose" alt="A rose for Bubu"
+      style="width:min(220px,70%); border:7px solid #d8b78b; box-shadow:0 8px 25px #090204;">
+
+    <p class="note">A rose for you, bubu. 🌹</p>
+
+    <div class="kiss">💋</div>
+  </div>
+</section>
+
+<footer class="footer">
+  made with love, just for bubu ♡
+  <br>
+  — Anji
+</footer>
+
+<script>
+function showPage(pageId, button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  if (button) button.classList.add("selected");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const extensions = [".jpg", ".jpeg", ".png", ".webp"];
+
+document.querySelectorAll(".local-photo").forEach(img => {
+  const base = img.dataset.base;
+  let attempt = 0;
+
+  function tryImage() {
+    if (attempt >= extensions.length) {
+      img.alt = "Image not found: " + base;
+      img.style.minHeight = "150px";
+      img.style.background = "#4b1925";
+      return;
+    }
+
+    img.src = base + extensions[attempt];
+    attempt++;
+  }
+
+  img.onerror = tryImage;
+  tryImage();
+});
+
+const songFile = document.getElementById("songFile");
+const songPlayer = document.getElementById("songPlayer");
+let currentSongURL = null;
+
+songFile.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (currentSongURL) {
+    URL.revokeObjectURL(currentSongURL);
+  }
+
+  currentSongURL = URL.createObjectURL(file);
+  songPlayer.src = currentSongURL;
+  songPlayer.load();
+});
+</script>
+
+</body>
+</html>
